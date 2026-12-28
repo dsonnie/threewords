@@ -28,10 +28,16 @@ export function getLetterScore(letter:string): number {
 // Word Score formula is sum of letter scores multiplied by word length
 export function getWordScore(word: string): number {
     let score = 0;
+    let multiplier = word.length;
+
     for (const letter of word) {
-        score += getLetterScore(letter);
+        if (getLetterScore(letter) > 0)
+            score += getLetterScore(letter);
+        else
+            // invalid characters don't contribute to word-length multiplier
+            multiplier--;
     }
-    return (score * word.length);
+    return (score * multiplier);
 }
 
 // Verify a word can be spelled with the current letter bank
@@ -43,7 +49,7 @@ export function canSpell(word: string, letterBank: string): boolean {
     
     // Get letter counts for letterBank
     const available = new Map<string, number>();
-    for (const letter of letterBank) {
+    for (const letter of letterBank.toUpperCase()) {
         available.set(letter, (available.get(letter) ?? 0) + 1);
     }  
 

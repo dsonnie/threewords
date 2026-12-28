@@ -14,6 +14,10 @@ test("getWordScore is case insensitive", () => {
     assert.equal(getWordScore("LocatE"), 48);
 });
 
+test("getWordScore ignores invalid characters", () => {
+    assert.equal(getWordScore("LOCATE3"), 48);
+});
+
 test("Can Spell COOL from CHOCOLATE", () => {
     assert.equal(canSpell("COOL", "CHOCOLATE"), true);
 });
@@ -23,5 +27,5 @@ test("Cannot Spell TOTAL from CHOCOLATE", () => {
 });
 
 test("canSpell is case insensitive", () => {
-    assert.equal(canSpell("CooL", "CHOCOLATE"), true);
+    assert.equal(canSpell("cool", "chocolate"), true);
 });
