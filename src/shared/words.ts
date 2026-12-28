@@ -65,4 +65,3 @@ export function canSpell(word: string, letterBank: string): boolean {
     // Word was spelled successfully
     return true;
 }
-
