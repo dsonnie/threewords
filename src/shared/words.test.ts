@@ -7,7 +7,11 @@ test("Score word COACH", () => {
 });
 
 test("Score word LOCATE", () => {
-    assert.equal(getWordScore("loCate"), 48);
+    assert.equal(getWordScore("LOCATE"), 48);
+});
+
+test("getWordScore is case insensitive", () => {
+    assert.equal(getWordScore("LocatE"), 48);
 });
 
 test("Can Spell COOL from CHOCOLATE", () => {

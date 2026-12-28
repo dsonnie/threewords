@@ -12,7 +12,7 @@ const LETTER_TIERS: readonly LetterTier[] = [
     { points: 5,  letters: ['K'] },
     { points: 8,  letters: ['J', 'X'] },
     { points: 10, letters: ['Q', 'Z'] },
-] as const;
+];
 
 // Flat map the letter scores for O(1) lookups
 const LETTER_SCORES = new Map<string, number>(
@@ -21,13 +21,11 @@ const LETTER_SCORES = new Map<string, number>(
     )
 );
 
-// Score a letter
 export function getLetterScore(letter:string): number {
     return LETTER_SCORES.get(letter.toUpperCase()) ?? 0;
 }
 
-// Score a word
-// Current formula is sum of letter scores multiplied by word length
+// Word Score formula is sum of letter scores multiplied by word length
 export function getWordScore(word: string): number {
     let score = 0;
     for (const letter of word) {
@@ -38,9 +36,14 @@ export function getWordScore(word: string): number {
 
 // Verify a word can be spelled with the current letter bank
 export function canSpell(word: string, letterBank: string): boolean {
+    
+    // Sanity checks
+    if (word.length < 1 ) return false;
+    if (word.length > letterBank.length ) return false;
+    
     // Get letter counts for letterBank
     const available = new Map<string, number>();
-    for (const letter of letterBank.toUpperCase()) {
+    for (const letter of letterBank) {
         available.set(letter, (available.get(letter) ?? 0) + 1);
     }  
 
