@@ -28,14 +28,14 @@ export function getLetterScore(letter:string): number {
 // Word Score formula is sum of letter scores multiplied by word length
 export function getWordScore(word: string): number {
     let score = 0;
-    let multiplier = word.length;
+    let multiplier = 0;
 
     for (const letter of word) {
-        if (getLetterScore(letter) > 0)
-            score += getLetterScore(letter);
-        else
-            // invalid characters don't contribute to word-length multiplier
-            multiplier--;
+        let letterScore = getLetterScore(letter);
+        if (letterScore > 0) {
+            score += letterScore;
+            multiplier++;
+        }
     }
     return (score * multiplier);
 }
