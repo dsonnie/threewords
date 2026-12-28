@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output (Vite, from Sprint 5)
+dist/
+*.local
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Logs and test coverage
+*.log
+coverage/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Editor and OS files
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+import { test } from "node:test"
+import assert from "node:assert/strict"
+import { getWordScore, canSpell } from "./words.ts"
+
+test("Score word COACH", () => {
+    assert.equal(getWordScore("COACH"), 60);
+});
+
+test("Score word LOCATE", () => {
+    assert.equal(getWordScore("loCate"), 48);
+});
+
+test("Can Spell COOL from CHOCOLATE", () => {
+    assert.equal(canSpell("COOL", "CHOCOLATE"), true);
+});
+
+test("Cannot Spell TOTAL from CHOCOLATE", () => {
+    assert.equal(canSpell("TOTAL", "CHOCOLATE"), false);
+});
+
+test("canSpell is case insensitive", () => {
+    assert.equal(canSpell("CooL", "CHOCOLATE"), true);
+});
